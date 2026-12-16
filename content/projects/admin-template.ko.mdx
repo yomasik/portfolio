@@ -1,0 +1,218 @@
+---
+slug: admin-template
+order: 2
+title: Web Admin Template
+lead: 서비스마다 따로 만들던 관리자 페이지를 하나의 기반에서 시작할 수 있도록, 팀 공통 어드민 템플릿과 개발 규칙을 만들었습니다.
+badge: 셋업 주도 · 3인
+tags: [아키텍처, 공통 컴포넌트]
+period: 2026.01 – 2026.04
+summary:
+  - { label: 기간, value: 2026.01 – 2026.04, sub: 웹파트 3인 }
+  - { label: 역할, value: 프로젝트 셋업 주도, sub: 저장소 · 개발 환경 · 공통 훅 · 화면 템플릿 }
+  - { label: 기여도, value: 셋업 주도, sub: 웹파트 3인 중 }
+  - {
+      label: 스택,
+      value: React 18 · TS · Vite,
+      sub: Ant Design · TanStack Query · Zustand · Storybook,
+    }
+wins:
+  - 팀원들이 이 템플릿으로 2개 서비스의 어드민을 만듦
+  - 목록 · 상세 · 대시보드 · 통계 화면 템플릿 확보
+  - 폴더 구조 · 네이밍 · 커밋 규칙을 문서 2종으로 정리
+stats:
+  - { value: '2', label: 템플릿으로 만든 서비스 어드민 }
+  - { value: '4', label: 화면 유형 (목록 · 상세 · 대시보드 · 통계) }
+  - { value: '2', label: 컨벤션 문서 }
+stack:
+  - React 18
+  - TypeScript
+  - Vite
+  - Ant Design
+  - TanStack Query
+  - Zustand
+  - React Hook Form
+  - Zod
+  - Storybook
+related:
+  - { slug: shoppingcare, reason: 같은 구조로 서비스 웹 구축 }
+  - { slug: couponwallet, reason: 템플릿을 만든 계기 }
+seo:
+  title: Web Admin Template — 팀 공통 어드민 구조와 개발 규칙
+  description: 서비스마다 달랐던 관리자 페이지를 하나의 템플릿에서 시작하도록 Feature-based 구조, 공통 조회 훅, 화면 템플릿, 컨벤션 문서를 만든 프로젝트입니다.
+updated: 2026-12-16
+---
+
+<Section id="overview" label="1 · Overview" title="프로젝트 소개">
+
+팀은 통신사 부가서비스 여러 개의 관리자 페이지를 함께 운영합니다. 이 프로젝트는 서비스마다 제각각이던 어드민을 하나의 템플릿 위에서 만들 수 있도록, 공통 구조와 컴포넌트, 화면 템플릿, 개발 규칙을 세운 작업입니다. 웹파트 3명이 함께 만들었고, 저는 프로젝트 셋업을 주도했습니다.
+
+</Section>
+
+<Section id="problem" label="2 · Problem" title="풀어야 했던 문제">
+
+<Cards>
+<Card title="서비스마다 어드민이 달랐습니다">
+    UI와 컴포넌트 구조가 서비스마다 달라, 같은 팀이 운영하는데도 화면을 옮겨 다닐 때마다 다시 익혀야
+    했습니다.
+</Card>
+<Card title="비슷한 화면을 매번 새로 만들었습니다">
+    검색과 페이지네이션이 있는 목록, 상세, 통계처럼 모양이 거의 같은 화면을 서비스마다 다시
+    구현했습니다.
+</Card>
+<Card title="공통 규칙이 없었습니다" strong>
+    폴더 구조와 네이밍, 데이터 조회 방식이 사람마다 달라, 담당자가 바뀌면 코드를 파악하는 데 시간이
+    걸렸습니다.
+</Card>
+</Cards>
+
+</Section>
+
+<Section id="role" label="3 · Role" title="담당 범위">
+
+<Cards>
+<Card title="직접 맡은 일 (커밋 기록 기준)" strong>
+
+- 저장소 생성, Storybook과 ESLint 초기 환경 구성
+- 공통 어드민 훅과 API 레이어 구조 설계
+- 반응형 미디어쿼리 체계 정리
+- 화면 템플릿 페이지 구현 — 대시보드, 목록, 상세 4종, 통계
+- 팀원 브랜치 통합과 Vercel 배포
+
+</Card>
+<Card title="팀이 함께 한 일">
+
+- 기술 스택 확정과 프로토타입
+- 전체 서비스의 어드민 컴포넌트 분석과 공통 컴포넌트 정의
+- 컨벤션 문서 작성
+
+</Card>
+</Cards>
+
+</Section>
+
+<Section id="approach" label="4 · Technical Approach" title="구조와 규칙을 템플릿으로">
+
+<Label>기능 단위로 묶는 폴더 구조</Label>
+
+관련 코드를 기능(feature) 폴더 하나에 모았습니다. 공지사항이라면 API, 화면, 타입, 유틸이 모두 `features/Notice` 안에 있고, 여러 기능이 함께 쓰는 것만 `shared`로 올립니다. 기능 단위로 작업을 나누기 쉽고, 기능을 추가하거나 지울 때 영향 범위가 분명해집니다.
+
+- 폴더 깊이는 3~4단계 이내, import는 절대 경로(`@/`)
+- 컴포넌트는 PascalCase, 훅·유틸은 camelCase, 페이지는 `*Page.tsx`
+- Husky와 commitlint로 커밋 메시지 규칙을 강제
+
+<Diagram
+  src="p02-folders"
+  title="Feature-based 폴더 구조"
+  caption="기능 폴더에 api · pages · types를 묶고, 공통만 shared로"
+/>
+
+<Label>화면은 조건만 넘기고, 요청과 에러는 공통 레이어가</Label>
+
+데이터를 조회하는 경로를 한 가지로 정했습니다. 화면은 조회 조건만 넘기고, 각 기능의 API 파일이 쿼리 키와 조회 함수를 정의하며, 실제 요청 형식과 에러 알림은 공통 API 래퍼가 맡습니다. 응답에 에러 코드가 있으면 래퍼가 알림을 자동으로 띄우기 때문에, 화면마다 에러 처리를 다시 쓰지 않습니다.
+
+<Diagram
+  src="p02-data-flow"
+  title="데이터 흐름과 공통 에러 처리"
+  caption="화면 → 공통 조회 훅 → 공통 API 래퍼 → 서버, 에러 알림은 한 곳에서"
+/>
+
+<Label>화면 유형별 템플릿</Label>
+
+어드민 화면을 목록, 상세, 대시보드, 통계 네 가지 유형으로 나누고, 유형마다 바로 복사해 쓸 수 있는 템플릿 페이지를 만들었습니다. 상세 화면은 버튼 배치에 따라 4가지 변형을 두었습니다. 새 화면은 가장 가까운 템플릿에서 시작합니다.
+
+<Diagram
+  src="p02-screen-types"
+  title="어드민 화면 유형 체계"
+  caption="목록 · 상세 4종 · 대시보드 · 통계"
+/>
+
+<Label>기술적 의사결정</Label>
+
+<Decision q="왜 Vite를 썼나요?">
+  기술 스택은 팀 논의로 정했고, 제가 중요하게 본 기준은 개발 속도였습니다. 기존 CRA · webpack 기반
+  프로젝트보다 개발 서버가 빨리 뜨고 수정한 내용이 바로 반영되어, 화면을 많이 만들어야 하는 어드민
+  작업에 잘 맞았습니다.
+</Decision>
+
+<Decision q="왜 TanStack Query를 그대로 쓰지 않고 공통 훅으로 감쌌나요?">
+  두 가지 목적이었습니다. 첫째, 화면마다 `useState`와 `useEffect`로 따로 만들던 로딩 · 에러 상태를
+  한 가지 방식으로 통일하려고 TanStack Query를 도입했습니다. 둘째, 공통 훅으로 한 번 감싸 팀원이 쓸
+  수 있는 옵션과 반환값을 정해 두었습니다. 라이브러리의 옵션이 많기 때문에, 템플릿을 쓰는 사람
+  모두가 같은 방식으로 데이터를 다루게 하려는 선택이었습니다.
+</Decision>
+
+<Decision q="무엇을 공통 컴포넌트로 만들었나요?">
+  전체 서비스의 어드민을 분석해 여러 서비스에서 반복되는 것만 공통으로 뽑았고, 최종 목록은 팀원들과
+  함께 검토해 합의했습니다. 한 서비스에만 있는 화면 요소는 공통에 넣지 않았습니다.
+</Decision>
+
+</Section>
+
+<Section id="impl" label="5 · Implementation" title="구현">
+
+<Label>쓸 수 있는 옵션을 정해 둔 공통 조회 훅</Label>
+
+```ts
+// shared/hooks/useCustomQuery.ts
+type CustomQueryOptions<T> = Pick<
+  UseQueryOptions<T>,
+  'queryKey' | 'queryFn' | 'enabled' | 'staleTime' | 'refetchInterval'
+>
+
+export const useCustomQuery = <T>(options: CustomQueryOptions<T>) => {
+  const { data, isLoading, isFetching, isSuccess, refetch } = useQuery(options)
+  return { data, isLoading, isFetching, isSuccess, refetch }
+}
+```
+
+<Label>기능 폴더 안에서 정의하는 조회</Label>
+
+```ts
+// features/Notice/api/index.ts
+export const noticeListQuery = (params: ListParams) => ({
+  queryKey: ['noticeList', params],
+  queryFn: async () => (await api.select<Notice[]>(toRequest(params))).Body ?? [],
+})
+
+// features/Notice/pages/NoticePage.tsx
+const { data, isLoading } = useCustomQuery(noticeListQuery(params))
+```
+
+<Label>적용 범위</Label>
+
+<Diagram
+  src="p02-adoption"
+  title="템플릿 적용 범위"
+  caption="팀 공통 템플릿에서 시작한 서비스 어드민 2개"
+/>
+
+</Section>
+
+<Section id="result" label="6 · Result" title="결과">
+
+<ResultStats />
+
+- 팀원들이 이 템플릿으로 **쇼핑케어 어드민**과 **스마트피싱보호 신규 어드민**을 만들었습니다. 제가 세운 구조를 팀이 실제로 가져다 쓴 결과입니다.
+- 새 어드민을 만들 때 프로젝트 구조, 공통 컴포넌트, 화면 템플릿을 처음부터 다시 만들 필요가 없어졌습니다.
+- 같은 구조와 규칙을 서비스 웹(01 ShoppingCare)에도 적용했고, 이후 전체 홈페이지에 Prettier와 디렉토리 구조 표준을 확대했습니다. (2026.07)
+
+</Section>
+
+<Section id="retro" label="7 · Retrospective" title="배운 점과 다음 단계">
+
+<Card title="표준은 문서가 있어야 지켜집니다">
+  템플릿 코드만으로는 왜 이렇게 나눴는지가 전달되지 않습니다. 그래서 폴더 구조와 네이밍, 화면 템플릿
+  사용법을 이유와 함께 컨벤션 · 가이드 문서로 정리했습니다. 표준은 코드와 문서가 함께 있어야 팀이
+  같은 방향으로 쓸 수 있다는 것을 배웠습니다.
+</Card>
+
+<Card title="너무 이른 추상화를 경계했습니다">
+  처음부터 모든 것을 공통으로 만들면 서비스별 예외를 처리하기 어려워집니다. 그래서 여러 서비스에서
+  실제로 반복되는 것만 공통으로 올렸습니다.
+</Card>
+
+<Card title="팀원 피드백으로 다듬었습니다">
+  템플릿을 실제로 쓴 팀원들의 피드백을 받아 고쳤습니다.
+</Card>
+
+</Section>

@@ -3,3 +3,6 @@ node_modules
 package-lock.json
 next-env.d.ts
 AGENTS.md
+
+# MDX 원고는 JSX 안의 마크다운 들여쓰기를 Prettier가 깨뜨려서 제외
+content/**/*.mdx

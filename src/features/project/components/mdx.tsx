@@ -1,5 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
+import Image from 'next/image'
 import type { ComponentProps, ReactNode } from 'react'
+import { type DiagramName, diagrams } from '../diagrams'
 
 /* 원고 MDX에서 쓰는 블록 컴포넌트 */
 
@@ -85,25 +87,47 @@ export function Decision({ q, children }: { q: string; children: ReactNode }) {
   )
 }
 
-export function Diagram({ title, caption }: { src: string; title: string; caption: string }) {
-  // 4단계에서 캔버스 다이어그램을 이미지로 내보내 public/images/diagrams/{src}.svg로 교체
+export function Diagram({ src, title, caption }: { src: string; title: string; caption: string }) {
+  if (!(src in diagrams)) {
+    throw new Error(`다이어그램 이미지가 없습니다: public/images/diagrams/${src}.png`)
+  }
+  const { width, height } = diagrams[src as DiagramName]
+  const href = `/images/diagrams/${src}.png`
+
   return (
-    <figure className="m-0 flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
-      <div className="flex aspect-[16/10] flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-surface-muted p-4 text-center">
-        <strong className="text-[15px]">{title}</strong>
-        <span className="text-[13px] text-muted">다이어그램 준비 중</span>
-      </div>
-      <figcaption className="text-sm text-muted">{caption}</figcaption>
+    <figure className="m-0 flex flex-col gap-3 rounded-xl border border-border bg-surface p-3 sm:p-4">
+      {/* 클릭하면 원본 크기 이미지를 새 탭으로 연다 */}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener"
+        className="block overflow-hidden rounded-lg border border-border-subtle"
+        aria-label={`${title} 다이어그램 크게 보기 (새 탭)`}
+      >
+        <Image
+          src={href}
+          width={width}
+          height={height}
+          alt={`${title}: ${caption}`}
+          sizes="(min-width: 1024px) 760px, 100vw"
+          className="h-auto w-full"
+        />
+      </a>
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+        <span>
+          <strong className="text-foreground">{title}</strong>
+          <span className="text-muted"> — {caption}</span>
+        </span>
+        <a href={href} target="_blank" rel="noopener" className="text-accent">
+          크게 보기 ↗
+        </a>
+      </figcaption>
     </figure>
   )
 }
 
 export function Diagrams({ children }: { children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3">
-      {children}
-    </div>
-  )
+  return <div className="flex flex-col gap-4">{children}</div>
 }
 
 export function Compare({ children }: { children: ReactNode }) {
