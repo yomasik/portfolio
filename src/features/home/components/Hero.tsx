@@ -23,11 +23,6 @@ export function Hero() {
         <ButtonLink href="/#projects" variant="primary">
           {t('viewProjects')}
         </ButtonLink>
-        {site.links.github && (
-          <ButtonLink href={site.links.github} external>
-            GitHub
-          </ButtonLink>
-        )}
         {site.links.email && (
           <ButtonLink href={`mailto:${site.links.email}`}>{t('email')}</ButtonLink>
         )}

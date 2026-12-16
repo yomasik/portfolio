@@ -5,9 +5,7 @@ import { ButtonLink } from '@/shared/components/ui'
 
 export function CareerCta({ hasCareerPdf }: { hasCareerPdf: boolean }) {
   const t = useTranslations('career')
-  const contact = [site.links.email, site.links.github.replace(/^https?:\/\//, '')]
-    .filter(Boolean)
-    .join(' · ')
+  const contact = site.links.email
 
   return (
     <section className="mx-auto w-full max-w-6xl px-5 pt-20 sm:px-8 sm:pt-24">

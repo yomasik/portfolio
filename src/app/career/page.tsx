@@ -9,11 +9,17 @@ import { Timeline } from '@/features/career/components/Timeline'
 import { site } from '@/shared/config/site'
 import { getAllProjects } from '@/shared/lib/content'
 import { publicFileExists } from '@/shared/lib/public-file'
+import { JsonLd } from '@/shared/components/JsonLd'
+import { breadcrumb, pageMetadata, personId } from '@/shared/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('career')
-  // 메타 · OG · JSON-LD는 6단계(SEO)에서 채운다
-  return { title: t('title'), description: t('description') }
+  return pageMetadata({
+    title: t('title'),
+    description: t('description'),
+    path: '/career',
+    type: 'profile',
+  })
 }
 
 export default async function CareerPage() {
@@ -25,6 +31,21 @@ export default async function CareerPage() {
 
   return (
     <main className="flex flex-col pb-12">
+      <JsonLd
+        data={{
+          '@graph': [
+            {
+              '@type': 'ProfilePage',
+              name: `경력 | ${site.name}`,
+              mainEntity: { '@id': personId },
+            },
+            breadcrumb([
+              { name: '메인', path: '/' },
+              { name: '경력', path: '/career' },
+            ]),
+          ],
+        }}
+      />
       <CareerHeader hasResume={hasResume} hasCareerPdf={hasCareerPdf} />
       <Timeline />
       <Companies projects={projects} />

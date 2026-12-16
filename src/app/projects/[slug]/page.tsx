@@ -5,7 +5,9 @@ import { ProjectHeader } from '@/features/project/components/ProjectHeader'
 import { ProjectNav } from '@/features/project/components/ProjectNav'
 import { SummaryCard } from '@/features/project/components/SummaryCard'
 import { Toc } from '@/features/project/components/Toc'
+import { JsonLd } from '@/shared/components/JsonLd'
 import { getAllProjects, getProject, getProjectSlugs } from '@/shared/lib/content'
+import { absoluteUrl, breadcrumb, pageMetadata, personId } from '@/shared/lib/seo'
 
 export async function generateStaticParams() {
   const slugs = await getProjectSlugs()
@@ -19,11 +21,13 @@ export async function generateMetadata({
   const project = await getProject(slug)
   if (!project) return {}
 
-  // 메타 · OG · JSON-LD는 6단계(SEO)에서 채운다
-  return {
-    title: { absolute: project.meta.seo.title },
+  return pageMetadata({
+    title: project.meta.seo.title,
     description: project.meta.seo.description,
-  }
+    path: `/projects/${slug}`,
+    type: 'article',
+    modifiedTime: project.meta.updated,
+  })
 }
 
 export default async function ProjectPage({ params }: PageProps<'/projects/[slug]'>) {
@@ -35,6 +39,30 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
 
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pt-14 pb-12 sm:px-8">
+      <JsonLd
+        data={{
+          '@graph': [
+            {
+              '@type': 'CreativeWork',
+              name: meta.title,
+              headline: meta.seo.title,
+              description: meta.seo.description,
+              url: absoluteUrl(`/projects/${meta.slug}`),
+              image: absoluteUrl(`/projects/${meta.slug}/opengraph-image`),
+              author: { '@id': personId },
+              inLanguage: 'ko-KR',
+              temporalCoverage: meta.period,
+              dateModified: meta.updated.toISOString().slice(0, 10),
+              keywords: [...meta.tags, ...meta.stack].join(', '),
+            },
+            breadcrumb([
+              { name: '메인', path: '/' },
+              { name: '프로젝트', path: '/#projects' },
+              { name: meta.title, path: `/projects/${meta.slug}` },
+            ]),
+          ],
+        }}
+      />
       <div className="flex flex-col gap-6">
         <ProjectHeader meta={meta} />
         <SummaryCard meta={meta} />

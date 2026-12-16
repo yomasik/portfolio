@@ -7,9 +7,11 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { Footer } from '@/shared/components/Footer'
 import { Header } from '@/shared/components/Header'
+import { JsonLd } from '@/shared/components/JsonLd'
 import { ThemeProvider } from '@/shared/components/ThemeProvider'
 import { site } from '@/shared/config/site'
 import { defaultLocale } from '@/i18n/config'
+import { isProduction, personId, websiteId } from '@/shared/lib/seo'
 
 const mono = Geist_Mono({
   variable: '--font-geist-mono',
@@ -20,6 +22,37 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: site.title,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  // 미리보기 배포가 검색에 잡히지 않게 상용에서만 색인 허용
+  robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: { siteName: site.title, locale: site.locale, type: 'website' },
+  twitter: { card: 'summary_large_image' },
+}
+
+/** 모든 페이지 공통 구조화 데이터: 사이트와 사람 */
+const siteJsonLd = {
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: site.url,
+      name: site.title,
+      inLanguage: 'ko-KR',
+      author: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      jobTitle: site.role,
+      url: site.url,
+      email: `mailto:${site.links.email}`,
+      worksFor: { '@type': 'Organization', name: '데이터유니버스' },
+      knowsAbout: site.knowsAbout,
+    },
+  ],
 }
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
@@ -41,6 +74,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             >
               {t('skipToContent')}
             </a>
+            <JsonLd data={siteJsonLd} />
             <Header />
             <div id="main" className="flex flex-1 flex-col">
               {children}

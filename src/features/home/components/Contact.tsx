@@ -5,7 +5,6 @@ import { ButtonLink, Eyebrow } from '@/shared/components/ui'
 
 export function Contact({ hasResume }: { hasResume: boolean }) {
   const t = useTranslations('home')
-  const githubLabel = site.links.github.replace(/^https?:\/\//, '')
 
   return (
     <section
@@ -20,9 +19,7 @@ export function Contact({ hasResume }: { hasResume: boolean }) {
             {home.contact.title}
           </h2>
           <p className="text-muted">{home.contact.text}</p>
-          <p className="text-muted">
-            {[site.links.email, githubLabel].filter(Boolean).join(' · ')}
-          </p>
+          <p className="text-muted">{site.links.email}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {site.links.email && (
@@ -30,13 +27,6 @@ export function Contact({ hasResume }: { hasResume: boolean }) {
               {t('sendEmail')}
             </ButtonLink>
           )}
-          <ButtonLink
-            href={site.links.github}
-            external
-            variant={site.links.email ? 'secondary' : 'primary'}
-          >
-            GitHub
-          </ButtonLink>
           {hasResume && (
             <ButtonLink href={site.links.resume} download>
               {t('resume')}
