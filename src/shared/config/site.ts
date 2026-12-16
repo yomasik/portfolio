@@ -10,7 +10,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
   locale: 'ko_KR',
   links: {
-    email: '', // TODO: 공개할 개인 이메일 (비어 있으면 이메일 버튼을 숨김)
+    email: 'kms6182@naver.com',
     github: 'https://github.com/yomasik',
     // public/ 에 파일이 있을 때만 버튼을 보여 준다
     resume: '/resume.pdf',
