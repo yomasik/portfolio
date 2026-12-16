@@ -18,8 +18,35 @@
     "builtWith": "Next.js · Vercel로 만들었습니다."
   },
   "home": {
-    "heroLabel": "Frontend Developer",
-    "heroTitle": "운영의 반복을 구조로 바꾸는\n프론트엔드 개발자",
-    "heroLead": "포트폴리오 사이트를 준비하고 있습니다."
+    "viewProjects": "프로젝트 보기",
+    "email": "이메일",
+    "summaryTitle": "경력 한눈에",
+    "expertiseTitle": "이렇게 일합니다",
+    "relatedProjects": "관련 프로젝트",
+    "projectsTitle": "대표 프로젝트",
+    "stackTitle": "기술 스택",
+    "usedIn": "사용 프로젝트",
+    "sendEmail": "이메일 보내기",
+    "resume": "이력서 PDF"
+  },
+  "career": {
+    "title": "경력",
+    "description": "웹퍼블리셔 약 3년, 프론트엔드 개발자 약 3년의 경력과 문제 해결 사례입니다.",
+    "resume": "이력서 PDF",
+    "careerPdf": "경력기술서 PDF",
+    "timeline": "경력 타임라인",
+    "companies": "회사",
+    "featured": "대표 프로젝트",
+    "moreWorks": "그 밖의 프로젝트 {count}건 보기",
+    "cases": "문제 해결 사례",
+    "others": "그 밖의 업무",
+    "ctaNoPdf": "프로젝트에서 더 자세한 내용을 확인하실 수 있습니다",
+    "viewProjects": "프로젝트 보기"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "text": "주소가 바뀌었거나 없는 페이지입니다. 메인이나 프로젝트 목록에서 다시 찾아 주세요.",
+    "home": "메인으로",
+    "projects": "프로젝트 보기"
   }
 }

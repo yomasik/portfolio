@@ -18,6 +18,10 @@ const projectMetaSchema = z.object({
   badge: z.string(),
   tags: z.array(z.string()),
   period: z.string(),
+  /** 메인 카드용 짧은 설명과 대표 성과 */
+  card: z.object({ lead: z.string(), highlight: z.string() }),
+  /** 카드 썸네일로 쓸 다이어그램 이름 (public/images/diagrams) */
+  thumbnail: z.string(),
   summary: z.array(z.object({ label: z.string(), value: z.string(), sub: z.string().optional() })),
   wins: z.array(z.string()),
   stats: z.array(z.object({ value: z.string(), label: z.string() })),

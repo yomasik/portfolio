@@ -1,0 +1,220 @@
+{
+  "hero": {
+    "title": "운영의 반복을 구조로 바꾸는\n프론트엔드 개발자",
+    "lead": "6년 동안 웹을 만들고 운영하며, 신규 서비스 구축부터 공통 템플릿 · 모니터링 · 자동화까지 팀의 개발 방식을 바꿔 왔습니다."
+  },
+  "summary": {
+    "stats": [
+      {
+        "label": "웹퍼블리싱",
+        "value": "약 3년"
+      },
+      {
+        "label": "프론트엔드",
+        "value": "약 3년"
+      },
+      {
+        "label": "운영 서비스",
+        "value": "7종+"
+      },
+      {
+        "label": "대표 프로젝트",
+        "value": "4개"
+      }
+    ],
+    "text": "서비스 개발과 운영을 함께 해 오며, 여러 서비스에 흩어진 구조를 공통화하고 반복되는 운영 문제를 기술로 해결해 왔습니다."
+  },
+  "expertise": [
+    {
+      "eyebrow": "Maintainability",
+      "title": "Architecture",
+      "text": "Feature-based 구조, 네이밍 · 경로 컨벤션, 코드 품질 도구 체계로 유지보수하기 쉬운 구조를 만듭니다.",
+      "projects": ["shoppingcare", "admin-template"]
+    },
+    {
+      "eyebrow": "Scalability",
+      "title": "Development",
+      "text": "공통 컴포넌트와 화면 템플릿, 공통 API · 에러 처리 레이어, SEO 설정 모듈화로 재사용 가능한 구조를 만듭니다.",
+      "projects": ["shoppingcare", "admin-template", "couponwallet"]
+    },
+    {
+      "eyebrow": "Reliability",
+      "title": "Automation",
+      "text": "Sentry 도입, AI 기반 이슈 분석 자동화, 빌드 자동화로 서비스 안정성을 확보합니다.",
+      "projects": ["shoppingcare", "monitoring", "couponwallet"]
+    }
+  ],
+  "stack": [
+    {
+      "group": "Core",
+      "items": [
+        {
+          "name": "React 18",
+          "projects": ["shoppingcare", "admin-template", "couponwallet"]
+        },
+        {
+          "name": "TypeScript",
+          "projects": ["shoppingcare", "admin-template", "couponwallet"]
+        },
+        {
+          "name": "Vite",
+          "projects": ["shoppingcare", "admin-template"]
+        }
+      ]
+    },
+    {
+      "group": "State · Data",
+      "items": [
+        {
+          "name": "TanStack Query",
+          "projects": ["shoppingcare", "admin-template", "couponwallet"]
+        },
+        {
+          "name": "Zustand",
+          "projects": ["shoppingcare", "admin-template", "couponwallet"]
+        },
+        {
+          "name": "React Hook Form",
+          "projects": ["shoppingcare", "admin-template"]
+        },
+        {
+          "name": "Zod",
+          "projects": ["shoppingcare", "admin-template"]
+        },
+        {
+          "name": "Axios",
+          "projects": ["admin-template"]
+        }
+      ]
+    },
+    {
+      "group": "UI",
+      "items": [
+        {
+          "name": "styled-components",
+          "projects": ["shoppingcare", "couponwallet"]
+        },
+        {
+          "name": "Ant Design",
+          "projects": ["admin-template", "couponwallet"]
+        },
+        {
+          "name": "Storybook",
+          "projects": ["admin-template"]
+        },
+        {
+          "name": "ECharts",
+          "projects": ["admin-template"]
+        },
+        {
+          "name": "GSAP",
+          "projects": []
+        },
+        {
+          "name": "Lottie",
+          "projects": []
+        }
+      ]
+    },
+    {
+      "group": "SEO",
+      "items": [
+        {
+          "name": "react-helmet-async",
+          "projects": ["shoppingcare"]
+        },
+        {
+          "name": "react-hydratable",
+          "projects": ["shoppingcare"]
+        },
+        {
+          "name": "JSON-LD",
+          "projects": ["shoppingcare"]
+        }
+      ]
+    },
+    {
+      "group": "Quality",
+      "items": [
+        {
+          "name": "ESLint",
+          "projects": ["admin-template"]
+        },
+        {
+          "name": "Prettier",
+          "projects": []
+        },
+        {
+          "name": "Stylelint",
+          "projects": []
+        },
+        {
+          "name": "Husky",
+          "projects": ["admin-template"]
+        },
+        {
+          "name": "commitlint",
+          "projects": ["admin-template"]
+        }
+      ]
+    },
+    {
+      "group": "Ops · Automation",
+      "items": [
+        {
+          "name": "Sentry",
+          "projects": ["monitoring", "couponwallet"]
+        },
+        {
+          "name": "GTM",
+          "projects": ["couponwallet"]
+        },
+        {
+          "name": "GA4",
+          "projects": ["couponwallet"]
+        },
+        {
+          "name": "GitHub Actions",
+          "projects": ["monitoring"]
+        },
+        {
+          "name": "Python",
+          "projects": ["monitoring"]
+        },
+        {
+          "name": "Claude",
+          "projects": ["monitoring"]
+        }
+      ]
+    },
+    {
+      "group": "Foundation",
+      "items": [
+        {
+          "name": "HTML5",
+          "projects": []
+        },
+        {
+          "name": "CSS3 / SCSS",
+          "projects": []
+        },
+        {
+          "name": "웹 표준",
+          "projects": []
+        },
+        {
+          "name": "반응형",
+          "projects": []
+        },
+        {
+          "name": "웹뷰 대응",
+          "projects": ["shoppingcare"]
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "title": "함께 일할 기회를 찾고 있습니다",
+    "text": "포지션 제안이나 궁금한 점은 이메일 또는 GitHub로 연락해 주세요."
+  }
+}

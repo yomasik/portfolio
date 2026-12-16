@@ -14,6 +14,9 @@ export const diagrams = {
   'p03-labels': { width: 1104, height: 504 },
   'p03-permissions': { width: 1376, height: 664 },
   'p04-slow-query': { width: 1344, height: 664 },
+  'p04-stats': { width: 1048, height: 504 },
+  'px-post-join-flow': { width: 1344, height: 804 },
+  'px-post-join-migration': { width: 1528, height: 624 },
 } as const
 
 export type DiagramName = keyof typeof diagrams
