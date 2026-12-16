@@ -49,7 +49,7 @@
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
     'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-geist-mono), 'Pretendard Variable', ui-monospace, monospace;
 }
 
 html {
@@ -75,4 +75,14 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* MDX 본문의 인라인 코드 (코드 블록 안의 code는 제외) */
+article :not(pre) > code {
+  border-radius: 0.375rem;
+  background: var(--surface-muted);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  color: var(--foreground);
 }

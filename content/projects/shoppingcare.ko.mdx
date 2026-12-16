@@ -1,0 +1,243 @@
+---
+slug: shoppingcare
+order: 1
+title: ShoppingCare
+lead: 신규 서비스의 서비스 웹을 처음부터 혼자 구축하고, SPA의 검색 노출 문제를 오픈 전에 구조로 해결했습니다.
+badge: 단독 구축
+tags: [신규 서비스 구축, SEO 설계]
+period: 2026.03 – 현재
+summary:
+  - { label: 기간, value: 2026.03 – 현재, sub: 2027.01 오픈 예정 }
+  - { label: 역할, value: 서비스 웹 전체, sub: 셋업 · 구현 · 배포 설정 }
+  - { label: 기여도, value: 단독 구축, sub: 커밋 55개 중 54개 }
+  - { label: 스택, value: React 18 · TS · Vite, sub: TanStack Query · Zustand · RHF · Zod }
+wins:
+  - 신규 서비스 웹을 셋업부터 배포 설정까지 혼자 구축
+  - 빌드 시 프리렌더링으로 Lighthouse SEO 100점
+  - 웹과 앱 웹뷰를 한 코드로 대응
+stats:
+  - { value: '100', label: Lighthouse SEO (상용 빌드) }
+  - { value: '7', label: 프리렌더링한 공개 페이지 }
+  - { value: 54 / 55, label: 본인 커밋 }
+  - { value: 2회, label: QA 검수 조치 반영 }
+stack:
+  - React 18
+  - TypeScript
+  - Vite
+  - styled-components
+  - TanStack Query
+  - Zustand
+  - React Hook Form
+  - Zod
+  - react-helmet-async
+  - react-hydratable
+related:
+  - { slug: admin-template, reason: 같은 Feature-based 구조 }
+seo:
+  title: ShoppingCare — SPA 프리렌더링으로 Lighthouse SEO 100점
+  description: 신규 서비스 웹을 혼자 구축하고, SPA 구조를 유지한 채 빌드 단계 프리렌더링으로 검색 노출을 확보한 프로젝트입니다.
+updated: 2026-12-16
+---
+
+<Section id="overview" label="1 · Overview" title="프로젝트 소개">
+
+휴대폰쇼핑케어는 앱(Android · iOS)과 함께 출시하는 통신사 부가서비스입니다. 저는 이 서비스의 웹 — 메인, 가입, 해지, 고객지원, 서비스 콘텐츠 — 을 프로젝트 셋업부터 nginx 배포 설정까지 혼자 맡았습니다.
+
+</Section>
+
+<Section id="problem" label="2 · Problem" title="풀어야 했던 문제">
+
+<Cards>
+  <Card title="하나의 코드로 두 환경을 지원해야 했습니다">
+    같은 공지사항, FAQ, 약관 화면이 웹 브라우저에서도, 앱 안의 웹뷰에서도 열려야 했습니다.
+  </Card>
+  <Card title="가입과 해지는 실수가 허용되지 않는 흐름이었습니다">
+    보안문자, 인증번호, 결제 비밀번호가 차례로 들어가고, 서버 오류 코드마다 사용자에게 보여 줄 다음
+    행동이 달랐습니다.
+  </Card>
+  <Card title="SPA는 검색 엔진에 빈 화면을 보여 줍니다" strong>
+    2025년 MFinder 글로벌 사이트에서 이 문제를 직접 겪었습니다. 상세 페이지를 API로 불러오는 구조라
+    검색 엔진이 페이지를 인식하지 못했고, 그때는 사이트맵을 갱신하는 임시 대응밖에 할 수 없었습니다.
+    이번에는 오픈 전에 구조로 막기로 했습니다.
+  </Card>
+</Cards>
+
+</Section>
+
+<Section id="role" label="3 · Role" title="담당 범위">
+
+- 웹 파트 일정 산출과 착수 보고 참여
+- 프로젝트 셋업, Feature-based 폴더 구조 설계
+- 화면 전체 구현과 nginx · CI 배포 설정
+- SEO 구조 설계와 구현
+- 서버팀 명세에 맞춘 API 연동, 서버 담당자와 함께 PG 소액결제 연동
+
+</Section>
+
+<Section id="approach" label="4 · Technical Approach" title="SPA를 유지하면서 검색 노출 확보하기">
+
+이미 Vite 기반 SPA로 구축이 진행된 상태에서, 구조를 바꾸지 않고 검색 노출을 확보하는 방법을 골랐습니다. 빌드할 때 공개 페이지를 미리 렌더링해 HTML로 저장하고, 브라우저는 그 화면을 이어받습니다.
+
+<Flow
+  steps={[
+    { title: 'vite build', sub: 'SPA 번들' },
+    { title: 'react-hydratable', sub: '공개 경로 7개 크롤링' },
+    { title: '정적 HTML', sub: '메타 · JSON-LD 포함' },
+    { title: 'hydrateRoot', sub: '브라우저에서 이어받기' },
+  ]}
+/>
+
+1. **빌드 시 프리렌더링** — `react-hydratable`이 빌드 결과물을 로컬 서버로 띄우고 공개 경로 7개를 크롤링해 HTML로 저장합니다. 상용 빌드 스크립트에 연결해 배포할 때마다 자동으로 실행됩니다.
+2. **Hydration 분기** — 미리 렌더링된 내용이 있으면 `hydrateRoot`로 이어받고, 없으면 `createRoot`로 처음부터 그립니다.
+3. **페이지별 메타 모듈화** — 페이지별 title, description, robots를 설정 객체 한 곳에 모으고, 페이지는 키 하나로 메타를 받습니다. 스키마가 필요한 페이지만 옵션으로 넘깁니다.
+4. **구조화 데이터** — 메인은 Organization과 SoftwareApplication, FAQ는 API로 받은 질문 목록으로 FAQPage 스키마를 만듭니다.
+5. **환경별 robots 분리** — 빌드 전에 환경에 맞는 robots.txt를 복사해, 개발 서버는 검색에서 막고 상용만 엽니다.
+
+<Diagrams>
+  <Diagram
+    src="p01-seo-build"
+    title="SEO 빌드 파이프라인"
+    caption="빌드 → 프리렌더링 → 배포까지의 전체 흐름"
+  />
+  <Diagram
+    src="p01-seo-module"
+    title="SEO 모듈 구조"
+    caption="페이지 키 하나로 SEO_PAGES → generateSeoData → SeoHelmet"
+  />
+  <Diagram
+    src="p01-robots"
+    title="환경별 robots 분리"
+    caption="개발 서버는 Disallow, 상용은 Allow + 사이트맵"
+  />
+</Diagrams>
+
+<Label>기술적 의사결정</Label>
+
+<Decision q="왜 Next.js(SSR)로 옮기지 않고 프리렌더링을 택했나요?">
+  팀 표준 구조를 지키기 위해서입니다. 팀의 프론트엔드 프로젝트는 02 Web Admin Template에서 정한 Vite
+  + Feature-based 구조를 따릅니다. Next.js로 옮기면 라우팅과 폴더 구조가 프레임워크 방식으로 바뀌어,
+  이 서비스만 다른 구조가 됩니다. 검색 노출이라는 목표는 빌드 단계에 프리렌더링을 더하는 것으로 이룰
+  수 있었기 때문에, 팀원 누구나 바로 읽을 수 있는 구조를 유지하는 쪽을 택했습니다.
+</Decision>
+
+<Decision q="프리렌더링 도구로 왜 react-hydratable을 골랐나요?">
+  기존에 많이 쓰이던 프리렌더링 도구들은 관리가 멈췄거나 최신 React · Vite 환경과 잘 맞지
+  않았습니다. react-hydratable은 빌드 결과물에 명령 하나를 더하는 방식이라 기존 구조를 건드리지 않고
+  붙일 수 있었습니다.
+</Decision>
+
+<Label>그 밖의 설계</Label>
+
+- **웹과 앱 웹뷰를 한 코드로** — 앱은 `/webview/...` 경로로 들어오고, 이때 웹뷰 모드를 세션에 기록한 뒤 일반 주소로 바꿔 이동합니다. 페이지 컴포넌트는 하나만 두고, 화면은 저장된 모드와 허용 경로를 보고 웹뷰용으로 표시합니다. 허용되지 않은 경로로 나가면 모드를 해제합니다.
+- **가입·해지 흐름을 훅 하나로** — 해지 화면은 번호 입력 → 보안문자 → 인증번호 → 확인 팝업의 단계와 상태를 커스텀 훅 하나가 관리하고, 화면 컴포넌트는 입력 단계와 인증 단계로 나눴습니다. 오류는 코드마다 다음 행동을 정해 두었습니다. 인증번호가 틀리면 같은 거래로 다시 입력받고, 응답이 30초 안에 오지 않으면 결과를 알 수 없으니 다시 요청하지 않고 안내한 뒤 새로고침합니다.
+- **공통 에러 처리** — 에러 객체를 하나의 타입으로 통일하고, 에러 코드별 메시지, 요청별 타임아웃, 중복 요청(204) 처리를 공통 레이어에 모았습니다.
+- **팀 표준 구조** — 02 Web Admin Template과 같은 Feature-based 구조(가입, 해지, 고객지원, 서비스 콘텐츠)로 구성했습니다.
+
+</Section>
+
+<Section id="impl" label="5 · Implementation" title="구현">
+
+<Label>프리렌더링된 HTML을 이어받는 진입점</Label>
+
+```tsx
+// main.tsx
+const root = document.getElementById('root')!
+
+if (root.hasChildNodes()) {
+  // 빌드 때 미리 그려 둔 화면이 있으면 그대로 이어받기
+  hydrateRoot(root, <App />)
+} else {
+  createRoot(root).render(<App />)
+}
+```
+
+<Label>페이지는 키 하나로 메타를 받는다</Label>
+
+```tsx
+// FAQ 페이지
+const schema = useMemo(() => buildFaqSchema(faqList), [faqList])
+const seo = useMemo(() => generateSeoData('faq', { schema }), [schema])
+
+return (
+  <>
+    <SeoHelmet {...seo} />
+    {/* 화면 */}
+  </>
+)
+```
+
+<Label>크롤러가 받는 HTML 비교</Label>
+
+<Compare>
+  <CompareItem label="Before · CSR">
+
+```html
+<head>
+  <title>[서비스명]</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="/assets/index.js"></script>
+</body>
+```
+
+내용이 비어 있어 JS를 실행하지 않으면 아무것도 보이지 않습니다.
+
+  </CompareItem>
+  <CompareItem label="After · 프리렌더링" strong>
+
+```html
+<head>
+  <title>가입 | [서비스명]</title>
+  <meta name="description" content="…" />
+  <link rel="canonical" href="…/join" />
+  <script type="application/ld+json">
+    {…}
+  </script>
+</head>
+<body>
+  <div id="root"><main>…화면 내용…</main></div>
+</body>
+```
+
+페이지별 메타와 화면 내용이 HTML에 이미 들어 있습니다.
+
+  </CompareItem>
+</Compare>
+
+<Diagrams>
+  <Diagram src="p01-webview" title="웹 / 앱 웹뷰 진입 분기" caption="한 코드로 웹과 앱 웹뷰 대응" />
+  <Diagram
+    src="p01-cancel-flow"
+    title="서비스 해지 흐름과 오류 처리"
+    caption="민감한 입력 흐름을 훅 하나로 관리"
+  />
+</Diagrams>
+
+</Section>
+
+<Section id="result" label="6 · Result" title="결과">
+
+<ResultStats />
+
+- 서비스 웹 구축을 마치고 개발 서버에 배포했습니다. **2027년 1월 오픈 예정**입니다.
+- 개발 서버의 Lighthouse SEO는 69점입니다. robots.txt로 검색을 의도적으로 막아 `is-crawlable` 항목만 감점된 결과로, 나머지 SEO 항목은 모두 통과했습니다. 환경 분리가 의도대로 동작한다는 근거입니다.
+
+</Section>
+
+<Section id="retro" label="7 · Retrospective" title="배운 점과 다음 단계">
+
+<Card title="같은 문제를 두 번 겪지 않는 설계">
+  MFinder에서는 문제가 드러난 뒤에야 사이트맵으로 임시 대응할 수 있었습니다. 이번에는 그 경험을 오픈
+  전에 반영해, 검색 노출을 운영 중 대응이 아닌 빌드 구조의 일부로 만들었습니다.
+</Card>
+
+<Card title="알고 있는 한계와 다음 단계">
+
+- 공지사항 상세처럼 데이터에 따라 생기는 페이지는 프리렌더링 대상이 아닙니다. 다음 단계는 사이트맵 자동 생성과 동적 경로 프리렌더링입니다.
+- FAQ 스키마는 빌드 시점의 데이터로 만들어집니다. FAQ가 바뀌면 다시 빌드해야 반영됩니다.
+- 모바일 Performance(개발 서버 54점)는 개선이 필요합니다. 애니메이션 라이브러리 지연 로딩 같은 초기 로딩 최적화가 다음 과제입니다.
+
+</Card>
+
+</Section>
