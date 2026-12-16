@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "label": "주요 메뉴",
+    "projects": "Projects",
+    "career": "Career",
+    "contact": "Contact"
+  },
+  "common": {
+    "skipToContent": "본문으로 건너뛰기"
+  },
+  "theme": {
+    "toggle": "테마 바꾸기",
+    "light": "라이트 모드로 전환",
+    "dark": "다크 모드로 전환"
+  },
+  "footer": {
+    "analytics": "방문 통계를 위해 Google Analytics를 사용하며, 개인을 식별하지 않습니다.",
+    "builtWith": "Next.js · Vercel로 만들었습니다."
+  },
+  "home": {
+    "heroLabel": "Frontend Developer",
+    "heroTitle": "운영의 반복을 구조로 바꾸는\n프론트엔드 개발자",
+    "heroLead": "포트폴리오 사이트를 준비하고 있습니다."
+  }
+}
