@@ -2,6 +2,7 @@ import home from '@content/home.ko.json'
 import { useTranslations } from 'next-intl'
 import { site } from '@/shared/config/site'
 import { ButtonLink, Eyebrow } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 
 export function Contact({ hasResume }: { hasResume: boolean }) {
   const t = useTranslations('home')
@@ -23,7 +24,11 @@ export function Contact({ hasResume }: { hasResume: boolean }) {
         </div>
         <div className="flex flex-wrap gap-3">
           {site.links.email && (
-            <ButtonLink href={`mailto:${site.links.email}`} variant="primary">
+            <ButtonLink
+              href={`mailto:${site.links.email}`}
+              variant="primary"
+              {...trackClick('click_contact', { method: 'email', location: 'contact' })}
+            >
               {t('sendEmail')}
             </ButtonLink>
           )}

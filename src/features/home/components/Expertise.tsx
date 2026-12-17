@@ -2,6 +2,7 @@ import home from '@content/home.ko.json'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Eyebrow, PageSection } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 import type { ProjectMeta } from '@/shared/lib/content'
 
 export function Expertise({ projects }: { projects: ProjectMeta[] }) {
@@ -27,6 +28,7 @@ export function Expertise({ projects }: { projects: ProjectMeta[] }) {
                   <li key={slug}>
                     <Link
                       href={`/projects/${slug}`}
+                      {...trackClick('select_project', { project: slug, from: 'expertise' })}
                       className="inline-block rounded-full border border-border-subtle bg-surface-muted px-2.5 py-1 text-[13px] text-muted hover:text-foreground"
                     >
                       {String(project.order).padStart(2, '0')} {project.title.split(' — ')[0]}

@@ -2,6 +2,7 @@ import career from '@content/career.ko.json'
 import { useTranslations } from 'next-intl'
 import { site } from '@/shared/config/site'
 import { ButtonLink } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 
 export function CareerHeader({
   hasResume,
@@ -24,7 +25,11 @@ export function CareerHeader({
             </ButtonLink>
           )}
           {hasCareerPdf && (
-            <ButtonLink href={site.links.careerPdf} download>
+            <ButtonLink
+              href={site.links.careerPdf}
+              download
+              {...trackClick('download_resume', { location: 'career' })}
+            >
               {t('careerPdf')}
             </ButtonLink>
           )}

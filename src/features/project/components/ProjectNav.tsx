@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { trackClick } from '@/shared/lib/analytics'
 import type { ProjectMeta } from '@/shared/lib/content'
 
 type Props = { meta: ProjectMeta; projects: ProjectMeta[] }
@@ -24,9 +25,14 @@ export function ProjectNav({ meta, projects }: Props) {
       </h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
         {related.map(({ project, reason }) => (
-          <ProjectLink key={project.slug} project={project} caption={`관련 · ${reason}`} />
+          <ProjectLink
+            key={project.slug}
+            project={project}
+            caption={`관련 · ${reason}`}
+            from="related"
+          />
         ))}
-        {next && <ProjectLink project={next} caption="다음 프로젝트 →" alignEnd />}
+        {next && <ProjectLink project={next} caption="다음 프로젝트 →" from="nav" alignEnd />}
       </div>
     </section>
   )
@@ -35,15 +41,18 @@ export function ProjectNav({ meta, projects }: Props) {
 function ProjectLink({
   project,
   caption,
+  from,
   alignEnd,
 }: {
   project: ProjectMeta
   caption: string
+  from: 'related' | 'nav'
   alignEnd?: boolean
 }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
+      {...trackClick('select_project', { project: project.slug, from })}
       className={`flex flex-col gap-1 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-foreground ${alignEnd ? 'items-end text-right' : ''}`}
     >
       <span className="text-[13px] text-muted">{caption}</span>

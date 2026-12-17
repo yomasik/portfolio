@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { MdxContent } from '@/features/project/components/MdxContent'
 import { ProjectHeader } from '@/features/project/components/ProjectHeader'
 import { ProjectNav } from '@/features/project/components/ProjectNav'
+import { ProjectTracker } from '@/features/project/components/ProjectTracker'
 import { SummaryCard } from '@/features/project/components/SummaryCard'
 import { Toc } from '@/features/project/components/Toc'
 import { JsonLd } from '@/shared/components/JsonLd'
@@ -63,6 +64,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
           ],
         }}
       />
+      <ProjectTracker project={meta.slug} sections={toc.map((item) => item.id)} />
       <div className="flex flex-col gap-6">
         <ProjectHeader meta={meta} />
         <SummaryCard meta={meta} />

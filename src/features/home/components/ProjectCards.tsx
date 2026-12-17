@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { diagrams, type DiagramName } from '@/features/project/diagrams'
 import { Badge, Chip, PageSection } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 import type { ProjectMeta } from '@/shared/lib/content'
 
 export function ProjectCards({ projects }: { projects: ProjectMeta[] }) {
@@ -28,6 +29,7 @@ function ProjectCard({ project }: { project: ProjectMeta }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
+      {...trackClick('select_project', { project: project.slug, from: 'home_card' })}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-foreground"
     >
       <div className="relative aspect-video overflow-hidden border-b border-border-subtle bg-surface-muted">

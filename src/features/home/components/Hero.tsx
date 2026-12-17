@@ -2,6 +2,7 @@ import home from '@content/home.ko.json'
 import { useTranslations } from 'next-intl'
 import { site } from '@/shared/config/site'
 import { ButtonLink, Eyebrow } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 
 export function Hero() {
   const t = useTranslations('home')
@@ -24,7 +25,12 @@ export function Hero() {
           {t('viewProjects')}
         </ButtonLink>
         {site.links.email && (
-          <ButtonLink href={`mailto:${site.links.email}`}>{t('email')}</ButtonLink>
+          <ButtonLink
+            href={`mailto:${site.links.email}`}
+            {...trackClick('click_contact', { method: 'email', location: 'hero' })}
+          >
+            {t('email')}
+          </ButtonLink>
         )}
       </div>
     </section>

@@ -1,10 +1,12 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
 
+import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata } from 'next'
 import { Geist_Mono } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
+import { AnalyticsListener } from '@/shared/components/AnalyticsListener'
 import { Footer } from '@/shared/components/Footer'
 import { Header } from '@/shared/components/Header'
 import { JsonLd } from '@/shared/components/JsonLd'
@@ -82,7 +84,10 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
             <Footer />
           </ThemeProvider>
         </NextIntlClientProvider>
+        <AnalyticsListener />
       </body>
+      {/* 미리보기 · 로컬 방문이 통계에 섞이지 않게 상용에서만 GA를 붙인다 */}
+      {isProduction && site.gaId && <GoogleAnalytics gaId={site.gaId} />}
     </html>
   )
 }

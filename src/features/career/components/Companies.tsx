@@ -2,6 +2,7 @@ import career from '@content/career.ko.json'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Chip, PageSection } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 import type { ProjectMeta } from '@/shared/lib/content'
 
 type Company = (typeof career.companies)[number] & {
@@ -62,6 +63,7 @@ function CompanyCard({ company, projects }: { company: Company; projects: Projec
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
+              {...trackClick('select_project', { project: project.slug, from: 'career' })}
               className="rounded-full border border-border-subtle bg-surface-muted px-2.5 py-1 text-[13px] text-muted hover:text-foreground"
             >
               {String(project.order).padStart(2, '0')} {project.title.split(' — ')[0]}

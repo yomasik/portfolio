@@ -13,6 +13,8 @@ export const site = {
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
   ).replace(/\/$/, ''),
   locale: 'ko_KR',
+  /** GA4 측정 ID. 상용 배포에서만 로드한다 */
+  gaId: process.env.NEXT_PUBLIC_GA_ID,
   /** 구조화 데이터(Person.knowsAbout)에 넣을 주요 기술 */
   knowsAbout: [
     'React',

@@ -2,6 +2,7 @@ import career from '@content/career.ko.json'
 import { useTranslations } from 'next-intl'
 import { site } from '@/shared/config/site'
 import { ButtonLink } from '@/shared/components/ui'
+import { trackClick } from '@/shared/lib/analytics'
 
 export function CareerCta({ hasCareerPdf }: { hasCareerPdf: boolean }) {
   const t = useTranslations('career')
@@ -18,7 +19,12 @@ export function CareerCta({ hasCareerPdf }: { hasCareerPdf: boolean }) {
         </div>
         <div className="flex flex-wrap gap-3">
           {hasCareerPdf && (
-            <ButtonLink href={site.links.careerPdf} variant="primary" download>
+            <ButtonLink
+              href={site.links.careerPdf}
+              variant="primary"
+              download
+              {...trackClick('download_resume', { location: 'career_cta' })}
+            >
               {t('careerPdf')}
             </ButtonLink>
           )}
