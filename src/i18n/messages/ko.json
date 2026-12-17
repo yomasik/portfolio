@@ -14,8 +14,7 @@
     "dark": "다크 모드로 전환"
   },
   "footer": {
-    "analytics": "방문 통계를 위해 Google Analytics를 사용하며, 개인을 식별하지 않습니다.",
-    "builtWith": "Next.js · Vercel로 만들었습니다."
+    "email": "Email"
   },
   "home": {
     "viewProjects": "프로젝트 보기",

@@ -12,7 +12,7 @@ export type AnalyticsEvents = {
   view_section: { project: string; section: string }
   /** 경력기술서 PDF 다운로드 */
   download_resume: { location: 'career' | 'career_cta' }
-  click_contact: { method: 'email'; location: 'hero' | 'contact' }
+  click_contact: { method: 'email'; location: 'hero' | 'contact' | 'footer' }
 }
 
 export type AnalyticsEventName = keyof AnalyticsEvents
