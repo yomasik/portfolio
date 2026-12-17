@@ -16,8 +16,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <Link href="/" className="shrink-0 text-base font-bold whitespace-nowrap sm:text-lg">
-          <span className="sm:hidden">{site.name}</span>
-          <span className="hidden sm:inline">{site.role}</span>
+          {site.logo}
         </Link>
         <div className="flex items-center gap-1 sm:gap-6">
           <nav aria-label={t('label')}>
