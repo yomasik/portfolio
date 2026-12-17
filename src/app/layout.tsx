@@ -10,6 +10,7 @@ import { AnalyticsListener } from '@/shared/components/AnalyticsListener'
 import { Footer } from '@/shared/components/Footer'
 import { Header } from '@/shared/components/Header'
 import { JsonLd } from '@/shared/components/JsonLd'
+import { SectionLinkHandler } from '@/shared/components/SectionLinkHandler'
 import { ThemeProvider } from '@/shared/components/ThemeProvider'
 import { site } from '@/shared/config/site'
 import { defaultLocale } from '@/i18n/config'
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
           </ThemeProvider>
         </NextIntlClientProvider>
         <AnalyticsListener />
+        <SectionLinkHandler />
       </body>
       {/* 미리보기 · 로컬 방문이 통계에 섞이지 않게 상용에서만 GA를 붙인다 */}
       {isProduction && site.gaId && <GoogleAnalytics gaId={site.gaId} />}
