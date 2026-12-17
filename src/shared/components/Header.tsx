@@ -15,7 +15,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <Link href="/" className="shrink-0 text-base font-bold whitespace-nowrap sm:text-lg">
+        {/* 메인 맨 위(Hero)로 부드럽게 스크롤 — SectionLinkHandler가 처리 */}
+        <Link href="/#hero" className="shrink-0 text-base font-bold whitespace-nowrap sm:text-lg">
           {site.logo}
         </Link>
         <div className="flex items-center gap-1 sm:gap-6">

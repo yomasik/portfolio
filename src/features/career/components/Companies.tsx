@@ -5,7 +5,9 @@ import { Chip, PageSection } from '@/shared/components/ui'
 import { trackClick } from '@/shared/lib/analytics'
 import type { ProjectMeta } from '@/shared/lib/content'
 
-type Company = (typeof career.companies)[number] & {
+type Company = Omit<(typeof career.companies)[number], 'chips' | 'chipsLabel'> & {
+  chips?: string[]
+  chipsLabel?: string
   projectSlugs?: string[]
   works?: { title: string; meta: string; text: string }[]
   moreWorks?: string[]
@@ -43,13 +45,15 @@ function CompanyCard({ company, projects }: { company: Company; projects: Projec
         <p className="text-[15px] font-medium">{company.position}</p>
       </header>
       <p className="text-[15px] leading-[1.8] text-muted">{company.summary}</p>
-      <ul className="flex flex-wrap gap-2" aria-label={company.chipsLabel}>
-        {company.chips.map((chip) => (
-          <li key={chip}>
-            <Chip>{chip}</Chip>
-          </li>
-        ))}
-      </ul>
+      {company.chips && (
+        <ul className="flex flex-wrap gap-2" aria-label={company.chipsLabel}>
+          {company.chips.map((chip) => (
+            <li key={chip}>
+              <Chip>{chip}</Chip>
+            </li>
+          ))}
+        </ul>
+      )}
       <ul className="flex list-disc flex-col gap-1 pl-5 text-[15px] leading-[1.8] text-muted">
         {company.highlights.map((item) => (
           <li key={item}>{item}</li>
@@ -57,18 +61,21 @@ function CompanyCard({ company, projects }: { company: Company; projects: Projec
       </ul>
 
       {linked.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-[13px] text-muted">{t('featured')}</span>
-          {linked.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              {...trackClick('select_project', { project: project.slug, from: 'about' })}
-              className="rounded-full border border-border-subtle bg-surface-muted px-2.5 py-1 text-[13px] text-muted hover:text-foreground"
-            >
-              {String(project.order).padStart(2, '0')} {project.title.split(' — ')[0]}
-            </Link>
-          ))}
+        <div className="flex flex-col gap-2 pt-1">
+          <h4 className="text-[13px] font-normal text-muted">{t('featured')}</h4>
+          <ul className="flex flex-col gap-1.5">
+            {linked.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="text-[15px] font-medium underline-offset-4 hover:underline"
+                  {...trackClick('select_project', { project: project.slug, from: 'about' })}
+                >
+                  {String(project.order).padStart(2, '0')} {project.title.split(' — ')[0]} →
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

@@ -9,8 +9,9 @@ export function Hero() {
 
   return (
     <section
+      id="hero"
       aria-labelledby="hero-title"
-      className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pt-20 sm:px-8 sm:pt-28"
+      className="mx-auto flex w-full max-w-6xl scroll-mt-20 flex-col gap-6 px-5 pt-20 sm:px-8 sm:pt-28"
     >
       <Eyebrow>{site.role}</Eyebrow>
       <h1
