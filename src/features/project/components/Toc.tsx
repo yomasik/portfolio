@@ -1,9 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import type { TocItem } from '@/shared/lib/content'
 
 export function Toc({ items }: { items: TocItem[] }) {
+  const t = useTranslations('project.toc')
   const [active, setActive] = useState(items[0]?.id)
   const listRef = useRef<HTMLOListElement>(null)
 
@@ -58,7 +60,7 @@ export function Toc({ items }: { items: TocItem[] }) {
                     : 'text-muted hover:text-foreground'
                 }`}
               >
-                {item.label.replace(' · ', '. ')}
+                {tocLabel(item, t.has(item.id) ? t(item.id) : undefined)}
               </a>
             </li>
           )
@@ -66,4 +68,13 @@ export function Toc({ items }: { items: TocItem[] }) {
       </ol>
     </nav>
   )
+}
+
+/**
+ * 목차 이름: 원고의 label("4 · Technical Approach")에서 번호만 쓰고,
+ * 이름은 문구 파일(project.toc)의 한국어를 쓴다. 문구가 없으면 원고 label을 그대로 쓴다.
+ */
+function tocLabel(item: TocItem, name?: string) {
+  const [number, original] = item.label.split(' · ')
+  return original ? `${number}. ${name ?? original}` : (name ?? item.label)
 }
