@@ -4,59 +4,39 @@ import type { ProjectMeta } from '@/shared/lib/content'
 
 type Props = { meta: ProjectMeta; projects: ProjectMeta[] }
 
+/** 상세 하단: 이전 · 다음 프로젝트로 가는 텍스트 링크 */
 export function ProjectNav({ meta, projects }: Props) {
-  const bySlug = new Map(projects.map((project) => [project.slug, project]))
-  const related = meta.related.flatMap((item) => {
-    const project = bySlug.get(item.slug)
-    return project ? [{ ...item, project }] : []
-  })
   const index = projects.findIndex((project) => project.slug === meta.slug)
+  const prev = index > 0 ? projects[index - 1] : undefined
   const next = projects[index + 1]
 
-  if (related.length === 0 && !next) return null
+  if (!prev && !next) return null
 
   return (
-    <section aria-labelledby="project-nav-title" className="flex flex-col gap-4 pt-14">
-      <h2
-        id="project-nav-title"
-        className="font-mono text-xs tracking-widest text-accent uppercase"
-      >
-        관련 프로젝트 · 다음
-      </h2>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
-        {related.map(({ project, reason }) => (
-          <ProjectLink
-            key={project.slug}
-            project={project}
-            caption={`관련 · ${reason}`}
-            from="related"
-          />
-        ))}
-        {next && <ProjectLink project={next} caption="다음 프로젝트 →" from="nav" alignEnd />}
-      </div>
-    </section>
+    <nav
+      aria-label="이전 · 다음 프로젝트"
+      className="mt-14 flex flex-wrap justify-between gap-x-8 gap-y-6 border-t border-border-subtle pt-8"
+    >
+      {prev ? <ProjectLink project={prev} direction="prev" /> : <span aria-hidden="true" />}
+      {next && <ProjectLink project={next} direction="next" />}
+    </nav>
   )
 }
 
-function ProjectLink({
-  project,
-  caption,
-  from,
-  alignEnd,
-}: {
-  project: ProjectMeta
-  caption: string
-  from: 'related' | 'nav'
-  alignEnd?: boolean
-}) {
+function ProjectLink({ project, direction }: { project: ProjectMeta; direction: 'prev' | 'next' }) {
+  const isNext = direction === 'next'
+
   return (
     <Link
       href={`/projects/${project.slug}`}
-      {...trackClick('select_project', { project: project.slug, from })}
-      className={`flex flex-col gap-1 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-foreground ${alignEnd ? 'items-end text-right' : ''}`}
+      rel={direction}
+      className={`group flex flex-col gap-1 ${isNext ? 'ml-auto items-end text-right' : ''}`}
+      {...trackClick('select_project', { project: project.slug, from: 'nav' })}
     >
-      <span className="text-[13px] text-muted">{caption}</span>
-      <strong className="text-[17px]">
+      <span className="text-[13px] text-muted">
+        {isNext ? '다음 프로젝트 →' : '← 이전 프로젝트'}
+      </span>
+      <strong className="text-[17px] underline-offset-4 group-hover:underline">
         {String(project.order).padStart(2, '0')} {project.title}
       </strong>
     </Link>

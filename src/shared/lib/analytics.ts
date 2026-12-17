@@ -5,7 +5,7 @@
 export type AnalyticsEvents = {
   select_project: {
     project: string
-    from: 'home_card' | 'related' | 'nav' | 'expertise' | 'about'
+    from: 'home_card' | 'nav' | 'expertise' | 'about'
   }
   view_project: { project: string }
   project_scroll: { project: string; percent: 25 | 50 | 75 | 100 }
