@@ -23,7 +23,7 @@ export function CareerCta({ hasCareerPdf }: { hasCareerPdf: boolean }) {
               href={site.links.careerPdf}
               variant="primary"
               download
-              {...trackClick('download_resume', { location: 'career_cta' })}
+              {...trackClick('download_resume', { location: 'about_cta' })}
             >
               {t('careerPdf')}
             </ButtonLink>

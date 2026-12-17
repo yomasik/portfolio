@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: absoluteUrl('/'), lastModified: latest, changeFrequency: 'monthly', priority: 1 },
     {
-      url: absoluteUrl('/career'),
+      url: absoluteUrl('/about'),
       lastModified: latest,
       changeFrequency: 'monthly',
       priority: 0.8,

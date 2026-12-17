@@ -5,13 +5,13 @@
 export type AnalyticsEvents = {
   select_project: {
     project: string
-    from: 'home_card' | 'related' | 'nav' | 'expertise' | 'career'
+    from: 'home_card' | 'related' | 'nav' | 'expertise' | 'about'
   }
   view_project: { project: string }
   project_scroll: { project: string; percent: 25 | 50 | 75 | 100 }
   view_section: { project: string; section: string }
   /** 경력기술서 PDF 다운로드 */
-  download_resume: { location: 'career' | 'career_cta' }
+  download_resume: { location: 'about' | 'about_cta' }
   click_contact: { method: 'email'; location: 'hero' | 'contact' | 'footer' }
 }
 

@@ -5,7 +5,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
   { href: '/#projects', key: 'projects' },
-  { href: '/career', key: 'career' },
+  { href: '/about', key: 'about' },
   { href: '/#contact', key: 'contact' },
 ] as const
 

@@ -17,12 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: t('title'),
     description: t('description'),
-    path: '/career',
+    path: '/about',
     type: 'profile',
   })
 }
 
-export default async function CareerPage() {
+export default async function AboutPage() {
   const [projects, hasResume, hasCareerPdf] = await Promise.all([
     getAllProjects(),
     publicFileExists(site.links.resume),
@@ -36,12 +36,12 @@ export default async function CareerPage() {
           '@graph': [
             {
               '@type': 'ProfilePage',
-              name: `경력 | ${site.name}`,
+              name: `About | ${site.name}`,
               mainEntity: { '@id': personId },
             },
             breadcrumb([
               { name: '메인', path: '/' },
-              { name: '경력', path: '/career' },
+              { name: 'About', path: '/about' },
             ]),
           ],
         }}

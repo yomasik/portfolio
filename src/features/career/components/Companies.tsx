@@ -63,7 +63,7 @@ function CompanyCard({ company, projects }: { company: Company; projects: Projec
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
-              {...trackClick('select_project', { project: project.slug, from: 'career' })}
+              {...trackClick('select_project', { project: project.slug, from: 'about' })}
               className="rounded-full border border-border-subtle bg-surface-muted px-2.5 py-1 text-[13px] text-muted hover:text-foreground"
             >
               {String(project.order).padStart(2, '0')} {project.title.split(' — ')[0]}

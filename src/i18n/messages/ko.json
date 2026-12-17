@@ -2,7 +2,7 @@
   "nav": {
     "label": "주요 메뉴",
     "projects": "Projects",
-    "career": "Career",
+    "about": "About",
     "contact": "Contact"
   },
   "common": {
@@ -30,7 +30,7 @@
     "resume": "이력서 PDF"
   },
   "career": {
-    "title": "경력",
+    "title": "About",
     "description": "웹퍼블리셔 약 3년, 프론트엔드 개발자 약 3년. 공공 · 금융 프로젝트 20건과 통신사 부가서비스 7종 이상을 만들고 운영한 경력, SEO · 쿼리 성능 · 설계 제안 문제 해결 사례를 정리했습니다.",
     "resume": "이력서 PDF",
     "careerPdf": "경력기술서 PDF",
