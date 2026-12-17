@@ -17,7 +17,7 @@ export function TechStack({ projects }: { projects: ProjectMeta[] }) {
             key={group.group}
             className="flex flex-col gap-3 border-b border-border-subtle px-6 py-5 last:border-b-0 sm:flex-row sm:items-center sm:gap-6 sm:px-7"
           >
-            <dt className="shrink-0 text-[15px] font-bold sm:w-36">{group.group}</dt>
+            <dt className="shrink-0 text-[15px] font-bold sm:w-48">{group.group}</dt>
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => {
@@ -36,6 +36,10 @@ export function TechStack({ projects }: { projects: ProjectMeta[] }) {
           </div>
         ))}
       </dl>
+      <p className="px-1 text-sm text-muted">
+        <span className="font-bold text-foreground">{t('foundation')}</span>{' '}
+        {home.foundation.join(' · ')}
+      </p>
     </PageSection>
   )
 }

@@ -49,7 +49,7 @@
       "group": "Core",
       "items": [
         {
-          "name": "React 18",
+          "name": "React",
           "projects": ["shoppingcare", "admin-template", "couponwallet"]
         },
         {
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "group": "State · Data",
+      "group": "State & Data",
       "items": [
         {
           "name": "TanStack Query",
@@ -105,20 +105,24 @@
         {
           "name": "ECharts",
           "projects": ["admin-template"]
-        },
-        {
-          "name": "GSAP",
-          "projects": []
-        },
-        {
-          "name": "Lottie",
-          "projects": []
         }
       ]
     },
     {
-      "group": "SEO",
+      "group": "Quality & SEO",
       "items": [
+        {
+          "name": "ESLint",
+          "projects": ["admin-template"]
+        },
+        {
+          "name": "Husky",
+          "projects": ["admin-template"]
+        },
+        {
+          "name": "commitlint",
+          "projects": ["admin-template"]
+        },
         {
           "name": "react-helmet-async",
           "projects": ["shoppingcare"]
@@ -134,43 +138,18 @@
       ]
     },
     {
-      "group": "Quality",
-      "items": [
-        {
-          "name": "ESLint",
-          "projects": ["admin-template"]
-        },
-        {
-          "name": "Prettier",
-          "projects": []
-        },
-        {
-          "name": "Stylelint",
-          "projects": []
-        },
-        {
-          "name": "Husky",
-          "projects": ["admin-template"]
-        },
-        {
-          "name": "commitlint",
-          "projects": ["admin-template"]
-        }
-      ]
-    },
-    {
-      "group": "Ops · Automation",
+      "group": "Automation & Monitoring",
       "items": [
         {
           "name": "Sentry",
           "projects": ["monitoring", "couponwallet"]
         },
         {
-          "name": "GTM",
+          "name": "GA4",
           "projects": ["couponwallet"]
         },
         {
-          "name": "GA4",
+          "name": "GTM",
           "projects": ["couponwallet"]
         },
         {
@@ -186,33 +165,9 @@
           "projects": ["monitoring"]
         }
       ]
-    },
-    {
-      "group": "Foundation",
-      "items": [
-        {
-          "name": "HTML5",
-          "projects": []
-        },
-        {
-          "name": "CSS3 / SCSS",
-          "projects": []
-        },
-        {
-          "name": "웹 표준",
-          "projects": []
-        },
-        {
-          "name": "반응형",
-          "projects": []
-        },
-        {
-          "name": "웹뷰 대응",
-          "projects": ["shoppingcare"]
-        }
-      ]
     }
   ],
+  "foundation": ["HTML5", "CSS3/SCSS", "웹 표준", "반응형", "웹뷰 대응"],
   "contact": {
     "title": "함께 일할 기회를 찾고 있습니다",
     "text": "포지션 제안이나 궁금한 점은 이메일로 연락해 주세요."
