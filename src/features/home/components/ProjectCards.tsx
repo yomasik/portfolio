@@ -25,7 +25,7 @@ function ProjectRow({ project }: { project: ProjectMeta }) {
     <Link
       href={`/projects/${project.slug}`}
       {...trackClick('select_project', { project: project.slug, from: 'home_card' })}
-      className="group grid gap-2 py-6 md:grid-cols-[4rem_1fr_auto] md:items-baseline md:gap-6 md:py-8"
+      className="group grid gap-2 py-6 md:grid-cols-[4rem_1fr] md:items-baseline md:gap-6 md:py-8"
     >
       <span className="font-mono text-sm text-subtle">
         {String(project.order).padStart(2, '0')}
@@ -37,15 +37,6 @@ function ProjectRow({ project }: { project: ProjectMeta }) {
         <p className="text-[15px] text-muted">{project.card.lead}</p>
         <p className="text-[15px] font-bold">{project.card.highlight}</p>
       </div>
-      <span className="flex items-center gap-3 text-sm text-subtle">
-        {project.badge}
-        <span
-          aria-hidden
-          className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-        >
-          →
-        </span>
-      </span>
     </Link>
   )
 }
