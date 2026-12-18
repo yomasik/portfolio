@@ -5,7 +5,7 @@ export const site = {
   name: '김민식',
   role: 'Frontend Developer',
   /** 헤더 로고 */
-  logo: 'Minsik.',
+  logo: { src: '/images/main_logo.png', alt: 'SEEKSIK', width: 168, height: 28 },
   title: '김민식 | Frontend Developer',
   description:
     '운영의 반복을 구조로 바꾸는 프론트엔드 개발자. 신규 서비스 구축부터 공통 템플릿 · 오류 모니터링 · 자동화까지 팀의 개발 방식을 바꿔 왔습니다.',

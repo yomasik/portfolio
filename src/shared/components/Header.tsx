@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { site } from '@/shared/config/site'
@@ -14,10 +15,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-3 sm:px-8">
         {/* 메인 맨 위(Hero)로 부드럽게 스크롤 — SectionLinkHandler가 처리 */}
-        <Link href="/#hero" className="shrink-0 text-base font-bold whitespace-nowrap sm:text-lg">
-          {site.logo}
+        <Link href="/#hero" className="shrink-0 py-2">
+          {/* 검은 글자 · 투명 배경 이미지라 다크 모드에서는 흰색으로 반전 */}
+          <Image
+            {...site.logo}
+            alt={site.logo.alt}
+            loading="eager"
+            className="h-3.5 w-auto sm:h-5 dark:invert"
+          />
         </Link>
         <div className="flex items-center gap-1 sm:gap-6">
           <nav aria-label={t('label')}>
