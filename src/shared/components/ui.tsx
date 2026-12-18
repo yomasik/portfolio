@@ -62,14 +62,6 @@ export function Chip({ children }: { children: ReactNode }) {
   )
 }
 
-export function Badge({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-block rounded-md bg-foreground px-2.5 py-1 text-xs font-bold text-background">
-      {children}
-    </span>
-  )
-}
-
 /** 페이지 안 큰 구역: 위 여백 · 최대 폭 · 눈썹 라벨 · 제목을 통일 */
 export function PageSection({
   id,
